@@ -51,16 +51,16 @@ function isCandidateProfile(value: unknown): value is CandidateProfile {
   if (!value || typeof value !== "object") return false;
   const profile = value as Record<string, unknown>;
   return (
-    typeof profile.name === "string" &&
-    typeof profile.education === "string" &&
-    Array.isArray(profile.skills) &&
-    profile.skills.every((skill) => typeof skill === "string") &&
-    typeof profile.experience === "string" &&
-    typeof profile.projectsAchievements === "string" &&
-    typeof profile.preferredRole === "string" &&
-    typeof profile.preferredLocation === "string" &&
-    typeof profile.preferredWorkMode === "string" &&
-    typeof profile.experienceLevel === "string"
+    typeof profile["name"] === "string" &&
+    typeof profile["education"] === "string" &&
+    Array.isArray(profile["skills"]) &&
+    profile["skills"].every((skill) => typeof skill === "string") &&
+    typeof profile["experience"] === "string" &&
+    typeof profile["projectsAchievements"] === "string" &&
+    typeof profile["preferredRole"] === "string" &&
+    typeof profile["preferredLocation"] === "string" &&
+    typeof profile["preferredWorkMode"] === "string" &&
+    typeof profile["experienceLevel"] === "string"
   );
 }
 
