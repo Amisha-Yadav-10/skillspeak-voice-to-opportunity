@@ -63,7 +63,8 @@
   --brand-teal: oklch(0.63 0.13 174);
   --brand-sun: oklch(0.87 0.14 84);
   --brand-blue-wash: oklch(0.94 0.045 228);
-  --shadow-soft: 0 18px 48px -30px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-soft: 0 18px 48px -30px
+    color-mix(in oklab, var(--primary) 40%, transparent);
   --shadow-focus: 0 0 0 4px color-mix(in oklab, var(--primary) 16%, transparent);
 }
 
@@ -91,7 +92,8 @@
   --brand-teal: oklch(0.72 0.12 174);
   --brand-sun: oklch(0.83 0.13 84);
   --brand-blue-wash: oklch(0.31 0.06 232);
-  --shadow-soft: 0 18px 48px -30px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-soft: 0 18px 48px -30px
+    color-mix(in oklab, var(--primary) 45%, transparent);
   --shadow-focus: 0 0 0 4px color-mix(in oklab, var(--primary) 22%, transparent);
 }
 

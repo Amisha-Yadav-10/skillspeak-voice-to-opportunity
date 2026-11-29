@@ -10,8 +10,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "1–3 years",
     experienceMin: 1,
     experienceMax: 3,
-    skills: ["Recruitment", "Talent Sourcing", "Candidate Screening", "Communication"],
-    description: "Coordinate hiring cycles and build thoughtful candidate pipelines for growing teams.",
+    skills: [
+      "Recruitment",
+      "Talent Sourcing",
+      "Candidate Screening",
+      "Communication",
+    ],
+    description:
+      "Coordinate hiring cycles and build thoughtful candidate pipelines for growing teams.",
   },
   {
     id: "hr-operations-executive",
@@ -23,7 +29,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 2,
     skills: ["Human Resources", "Onboarding", "Excel", "Employee Support"],
-    description: "Support onboarding, employee records, and day-to-day people operations.",
+    description:
+      "Support onboarding, employee records, and day-to-day people operations.",
   },
   {
     id: "recruiter",
@@ -34,8 +41,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "1–4 years",
     experienceMin: 1,
     experienceMax: 4,
-    skills: ["Recruitment", "Interview Coordination", "Talent Sourcing", "Communication"],
-    description: "Partner with hiring managers to source, screen, and engage candidates.",
+    skills: [
+      "Recruitment",
+      "Interview Coordination",
+      "Talent Sourcing",
+      "Communication",
+    ],
+    description:
+      "Partner with hiring managers to source, screen, and engage candidates.",
   },
   {
     id: "people-operations-coordinator",
@@ -47,7 +60,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 2,
     skills: ["Human Resources", "Coordination", "Onboarding", "Documentation"],
-    description: "Help create a welcoming employee experience across a distributed team.",
+    description:
+      "Help create a welcoming employee experience across a distributed team.",
   },
   {
     id: "business-development-associate",
@@ -58,8 +72,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "0–2 years",
     experienceMin: 0,
     experienceMax: 2,
-    skills: ["Sales", "Communication", "Lead Generation", "Customer Relationship Management"],
-    description: "Build new business relationships and help customers find the right solutions.",
+    skills: [
+      "Sales",
+      "Communication",
+      "Lead Generation",
+      "Customer Relationship Management",
+    ],
+    description:
+      "Build new business relationships and help customers find the right solutions.",
   },
   {
     id: "sales-executive",
@@ -71,7 +91,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 3,
     skills: ["Sales", "Customer Service", "Negotiation", "Communication"],
-    description: "Guide customers through product choices and contribute to a collaborative sales team.",
+    description:
+      "Guide customers through product choices and contribute to a collaborative sales team.",
   },
   {
     id: "operations-analyst",
@@ -83,7 +104,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 1,
     experienceMax: 3,
     skills: ["Operations", "Excel", "Data Analysis", "Process Improvement"],
-    description: "Use reporting and practical problem-solving to improve daily service operations.",
+    description:
+      "Use reporting and practical problem-solving to improve daily service operations.",
   },
   {
     id: "customer-support-associate",
@@ -94,8 +116,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "0–2 years",
     experienceMin: 0,
     experienceMax: 2,
-    skills: ["Customer Support", "Communication", "Problem Solving", "Email Support"],
-    description: "Help customers resolve product questions with clear and empathetic support.",
+    skills: [
+      "Customer Support",
+      "Communication",
+      "Problem Solving",
+      "Email Support",
+    ],
+    description:
+      "Help customers resolve product questions with clear and empathetic support.",
   },
   {
     id: "customer-success-executive",
@@ -106,8 +134,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "1–3 years",
     experienceMin: 1,
     experienceMax: 3,
-    skills: ["Customer Success", "Customer Support", "Communication", "Account Management"],
-    description: "Support customers after onboarding and help them get long-term value from the product.",
+    skills: [
+      "Customer Success",
+      "Customer Support",
+      "Communication",
+      "Account Management",
+    ],
+    description:
+      "Support customers after onboarding and help them get long-term value from the product.",
   },
   {
     id: "junior-software-developer",
@@ -119,7 +153,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 2,
     skills: ["JavaScript", "React", "Git", "Problem Solving"],
-    description: "Contribute to web product features with support from an experienced engineering team.",
+    description:
+      "Contribute to web product features with support from an experienced engineering team.",
   },
   {
     id: "frontend-developer",
@@ -131,7 +166,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 1,
     experienceMax: 3,
     skills: ["JavaScript", "React", "CSS", "Accessibility"],
-    description: "Build accessible, responsive product experiences for customers across India.",
+    description:
+      "Build accessible, responsive product experiences for customers across India.",
   },
   {
     id: "data-analyst-intern",
@@ -143,7 +179,8 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 1,
     skills: ["Data Analysis", "SQL", "Excel", "Reporting"],
-    description: "Turn business questions into clear reports while learning from an analytics team.",
+    description:
+      "Turn business questions into clear reports while learning from an analytics team.",
   },
   {
     id: "graduate-engineer-trainee",
@@ -154,8 +191,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "Entry level",
     experienceMin: 0,
     experienceMax: 1,
-    skills: ["Engineering", "Problem Solving", "Communication", "Process Improvement"],
-    description: "Start a structured early-career rotation supporting production and quality teams.",
+    skills: [
+      "Engineering",
+      "Problem Solving",
+      "Communication",
+      "Process Improvement",
+    ],
+    description:
+      "Start a structured early-career rotation supporting production and quality teams.",
   },
   {
     id: "office-administrator",
@@ -166,8 +209,14 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceRequirement: "0–2 years",
     experienceMin: 0,
     experienceMax: 2,
-    skills: ["Administration", "Coordination", "Documentation", "Communication"],
-    description: "Keep office operations organized and make everyday team coordination easier.",
+    skills: [
+      "Administration",
+      "Coordination",
+      "Documentation",
+      "Communication",
+    ],
+    description:
+      "Keep office operations organized and make everyday team coordination easier.",
   },
   {
     id: "customer-care-executive",
@@ -179,6 +228,7 @@ export const SAMPLE_JOBS: SampleJob[] = [
     experienceMin: 0,
     experienceMax: 2,
     skills: ["Customer Service", "Communication", "Hindi", "Problem Solving"],
-    description: "Resolve customer questions in Hindi and English through a supportive service team.",
+    description:
+      "Resolve customer questions in Hindi and English through a supportive service team.",
   },
 ];

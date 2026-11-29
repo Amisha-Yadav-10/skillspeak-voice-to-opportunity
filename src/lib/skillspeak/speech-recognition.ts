@@ -40,7 +40,8 @@ type SpeechWindow = Window & {
 export function createSpeechRecognition(): BrowserSpeechRecognition | null {
   if (typeof window === "undefined") return null;
   const speechWindow = window as SpeechWindow;
-  const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+  const Recognition =
+    speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
   return Recognition ? new Recognition() : null;
 }
 

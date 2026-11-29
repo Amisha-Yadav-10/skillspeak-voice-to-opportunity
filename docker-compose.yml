@@ -1,0 +1,10 @@
+
+services:
+  skillspeak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skillspeak-app
+    ports:
+      - "8787:8787"
+    restart: unless-stopped

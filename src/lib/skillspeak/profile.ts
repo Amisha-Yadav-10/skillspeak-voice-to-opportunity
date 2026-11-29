@@ -11,7 +11,10 @@ const EDUCATION_TERMS = [
   { pattern: /\bB\.?C\.?A\.?\b/i, value: "BCA" },
   { pattern: /\bM\.?C\.?A\.?\b/i, value: "MCA" },
   { pattern: /\bM\.?Sc\.?\b|\bMaster'?s degree\b/i, value: "Master's degree" },
-  { pattern: /\bB\.?Sc\.?\b|\bBachelor'?s degree\b/i, value: "Bachelor's degree" },
+  {
+    pattern: /\bB\.?Sc\.?\b|\bBachelor'?s degree\b/i,
+    value: "Bachelor's degree",
+  },
 ];
 
 const SKILL_TERMS = [
@@ -44,9 +47,15 @@ const ROLE_TERMS = [
   { pattern: /\brecruit(?:ment|er|ing)?\b/i, value: "Recruitment" },
   { pattern: /\bbusiness\s+development\b/i, value: "Business Development" },
   { pattern: /\bsales\b/i, value: "Sales" },
-  { pattern: /\bcustomer\s+support\b|\bcustomer\s+service\b/i, value: "Customer Support" },
+  {
+    pattern: /\bcustomer\s+support\b|\bcustomer\s+service\b/i,
+    value: "Customer Support",
+  },
   { pattern: /\bcustomer\s+success\b/i, value: "Customer Success" },
-  { pattern: /\bfrontend\b|\bfront[- ]end\b|\bsoftware\s+developer\b/i, value: "Software Developer" },
+  {
+    pattern: /\bfrontend\b|\bfront[- ]end\b|\bsoftware\s+developer\b/i,
+    value: "Software Developer",
+  },
   { pattern: /\bdata\s+analyst\b/i, value: "Data Analyst" },
   { pattern: /\boperations\b/i, value: "Operations" },
   { pattern: /\badmin(?:istration|istrator)?\b/i, value: "Administration" },
@@ -65,46 +74,76 @@ const LOCATIONS = [
   { pattern: /\blucknow\b/i, value: "Lucknow" },
 ];
 
-function firstMatch(text: string, entries: Array<{ pattern: RegExp; value: string }>): string {
-  return entries.find((entry) => entry.pattern.test(text))?.value ?? NOT_PROVIDED;
+function firstMatch(
+  text: string,
+  entries: Array<{ pattern: RegExp; value: string }>,
+): string {
+  return (
+    entries.find((entry) => entry.pattern.test(text))?.value ?? NOT_PROVIDED
+  );
 }
 
 function extractName(text: string): string {
-  const explicitName = text.match(/\bmy name is\s+([A-Za-z]+(?:\s+[A-Za-z]+){0,2})\b/i);
+  const explicitName = text.match(
+    /\bmy name is\s+([A-Za-z]+(?:\s+[A-Za-z]+){0,2})\b/i,
+  );
   if (explicitName?.[1]) return explicitName[1].trim();
 
-  const hindiName = text.match(/\bmera naam(?: hai)?\s+([A-Za-z]+(?:\s+[A-Za-z]+){0,2})\b/i);
+  const hindiName = text.match(
+    /\bmera naam(?: hai)?\s+([A-Za-z]+(?:\s+[A-Za-z]+){0,2})\b/i,
+  );
   return hindiName?.[1]?.trim() ?? NOT_PROVIDED;
 }
 
-function extractExperience(text: string): { experience: string; level: string } {
+function extractExperience(text: string): {
+  experience: string;
+  level: string;
+} {
   const yearMatch = text.match(/\b(\d+(?:\.\d+)?)\s*(years?|yrs?)\b/i);
   if (yearMatch?.[1]) {
     const years = Number(yearMatch[1]);
     const value = `${yearMatch[1]} ${years === 1 ? "year" : "years"}`;
-    const level = years < 1 ? "Entry-level" : years <= 2 ? "Early career" : years <= 5 ? "Mid-level" : "Experienced";
+    const level =
+      years < 1
+        ? "Entry-level"
+        : years <= 2
+          ? "Early career"
+          : years <= 5
+            ? "Mid-level"
+            : "Experienced";
     return { experience: value, level };
   }
 
   if (/\bfresher\b|\bentry[- ]level\b/i.test(text)) {
-    return { experience: "Entry-level; duration not provided", level: "Entry-level" };
+    return {
+      experience: "Entry-level; duration not provided",
+      level: "Entry-level",
+    };
   }
 
   if (/\bexperience\b/i.test(text)) {
-    return { experience: "Experience mentioned; duration not provided", level: NOT_PROVIDED };
+    return {
+      experience: "Experience mentioned; duration not provided",
+      level: NOT_PROVIDED,
+    };
   }
 
   return { experience: NOT_PROVIDED, level: NOT_PROVIDED };
 }
 
 function extractProjects(text: string): string {
-  const sentence = text.match(/(?:^|[.!?;]\s*)([^.!?;]*(?:project|achievement|achieved|award)[^.!?;]*)/i);
+  const sentence = text.match(
+    /(?:^|[.!?;]\s*)([^.!?;]*(?:project|achievement|achieved|award)[^.!?;]*)/i,
+  );
   const value = sentence?.[1]?.trim();
   return value || NOT_PROVIDED;
 }
 
 function extractPreferredRole(text: string): string {
-  const preference = /\b(?:looking for|seeking|want(?:ing)? to work in|dhundh\w*|chah\w*)\b/i.test(text);
+  const preference =
+    /\b(?:looking for|seeking|want(?:ing)? to work in|dhundh\w*|chah\w*)\b/i.test(
+      text,
+    );
   if (!preference && !/\bjob\b/i.test(text)) return NOT_PROVIDED;
   return firstMatch(text, ROLE_TERMS);
 }
@@ -112,7 +151,8 @@ function extractPreferredRole(text: string): string {
 function extractWorkMode(text: string): string {
   if (/\bremote\b|\bwork from home\b/i.test(text)) return "Remote";
   if (/\bhybrid\b/i.test(text)) return "Hybrid";
-  if (/\bon[- ]?site\b|\bin office\b|\boffice based\b/i.test(text)) return "On-site";
+  if (/\bon[- ]?site\b|\bin office\b|\boffice based\b/i.test(text))
+    return "On-site";
   return NOT_PROVIDED;
 }
 
@@ -123,7 +163,9 @@ export function generateProfile(transcript: string): CandidateProfile {
   return {
     name: extractName(text),
     education: firstMatch(text, EDUCATION_TERMS),
-    skills: SKILL_TERMS.filter((entry) => entry.pattern.test(text)).map((entry) => entry.value),
+    skills: SKILL_TERMS.filter((entry) => entry.pattern.test(text)).map(
+      (entry) => entry.value,
+    ),
     experience: experience.experience,
     projectsAchievements: extractProjects(text),
     preferredRole: extractPreferredRole(text),
